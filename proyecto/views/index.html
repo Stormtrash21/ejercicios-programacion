@@ -2,25 +2,142 @@
 <html>
 <head>
     <title>Animal Favorito</title>
-</head>
-<body>
-
-    <!-- Título del formulario -->
-    <h1>Ingresa tu animal favorito</h1>
 
     <!-- 
-        Este formulario envía la información al servidor.
-        Uso el método GET para enviar el dato en la URL.
+        En esta parte agrego los estilos CSS directamente dentro del HTML.
+        Lo hice así para que la página tenga diseño sin necesidad de archivos externos.
     -->
-    <form action="/resultado" method="GET">
+    <style>
 
-        <!-- Campo donde el usuario escribe su animal -->
-        <input type="text" name="animal" required>
+        /* 
+            Estilo general del cuerpo de la página.
+            Uso un fondo con degradado y centro todo el contenido.
+        */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #acb6e5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
 
-        <!-- Botón para enviar la información -->
-        <button type="submit">Enviar</button>
+        /*
+            Esta clase "card" representa la caja principal donde está el formulario.
+            La uso para darle forma de tarjeta y que se vea más ordenado.
+        */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
 
-    </form>
+        /*
+            Estilo del título principal.
+            Solo ajusto color y espacio inferior.
+        */
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /*
+            Estilo del campo de texto donde el usuario escribe su animal.
+            Lo hago más grande y con bordes redondeados para mejor experiencia.
+        */
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #74ebd5;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        /*
+            Efecto cuando el usuario hace clic en el input.
+            Cambia el color del borde para indicar que está activo.
+        */
+        input:focus {
+            border-color: #4facfe;
+        }
+
+        /*
+            Estilo del botón de enviar.
+            Le doy color, forma redondeada y efecto de transición.
+        */
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        /*
+            Efecto visual cuando paso el mouse por encima del botón.
+            Esto hace la interfaz más interactiva.
+        */
+        button:hover {
+            background: #00c6ff;
+            transform: scale(1.05);
+        }
+
+        /*
+            Pie de página pequeño donde pongo información del proyecto.
+        */
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: gray;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- 
+        Contenedor principal tipo tarjeta.
+        Aquí organizo todo el contenido del formulario.
+    -->
+    <div class="card">
+
+        <!-- Título principal de la página -->
+        <h1>🐾 Animal Favorito</h1>
+
+        <!-- 
+            Formulario que envía los datos al servidor.
+            Uso método GET para enviar el valor del input en la URL.
+        -->
+        <form action="/resultado" method="GET">
+
+            <!-- 
+                Campo donde el usuario escribe su animal favorito.
+                El atributo name es importante porque lo usa Node para recibir el dato.
+            -->
+            <input type="text" name="animal" placeholder="Escribe tu animal favorito" required>
+
+            <!-- Botón para enviar el formulario -->
+            <button type="submit">Enviar</button>
+
+        </form>
+
+        <!-- Pie de página del proyecto -->
+        <div class="footer">
+            Proyecto Node + Express
+        </div>
+
+    </div>
 
 </body>
 </html>
