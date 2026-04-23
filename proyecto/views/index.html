@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animal Favorito</title>
+</head>
+<body>
+
+    <!-- Título del formulario -->
+    <h1>Ingresa tu animal favorito</h1>
+
+    <!-- 
+        Este formulario envía la información al servidor.
+        Uso el método GET para enviar el dato en la URL.
+    -->
+    <form action="/resultado" method="GET">
+
+        <!-- Campo donde el usuario escribe su animal -->
+        <input type="text" name="animal" required>
+
+        <!-- Botón para enviar la información -->
+        <button type="submit">Enviar</button>
+
+    </form>
+
+</body>
+</html>
